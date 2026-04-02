@@ -1,0 +1,144 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Warm cream background */
+    --background: 0.97 0.015 75;
+    --foreground: 0.18 0.06 25;
+
+    /* Card: slightly warmer */
+    --card: 0.99 0.01 70;
+    --card-foreground: 0.18 0.06 25;
+
+    /* Popover */
+    --popover: 0.99 0.01 70;
+    --popover-foreground: 0.18 0.06 25;
+
+    /* Primary: deep maroon/burgundy */
+    --primary: 0.28 0.11 18;
+    --primary-foreground: 0.97 0.015 75;
+
+    /* Secondary: muted gold tint */
+    --secondary: 0.93 0.04 75;
+    --secondary-foreground: 0.28 0.11 18;
+
+    /* Muted */
+    --muted: 0.93 0.02 70;
+    --muted-foreground: 0.5 0.04 30;
+
+    /* Accent: rich gold */
+    --accent: 0.72 0.18 75;
+    --accent-foreground: 0.15 0.05 20;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border: warm gold-tinted */
+    --border: 0.85 0.05 75;
+    --input: 0.88 0.03 70;
+    --ring: 0.72 0.18 75;
+
+    /* Charts */
+    --chart-1: 0.72 0.18 75;
+    --chart-2: 0.28 0.11 18;
+    --chart-3: 0.55 0.12 40;
+    --chart-4: 0.65 0.15 60;
+    --chart-5: 0.4 0.08 25;
+
+    /* Sidebar */
+    --sidebar: 0.22 0.08 20;
+    --sidebar-foreground: 0.95 0.02 70;
+    --sidebar-primary: 0.72 0.18 75;
+    --sidebar-primary-foreground: 0.15 0.05 20;
+    --sidebar-accent: 0.32 0.1 20;
+    --sidebar-accent-foreground: 0.95 0.02 70;
+    --sidebar-border: 0.35 0.08 20;
+    --sidebar-ring: 0.72 0.18 75;
+
+    /* Custom gold tokens */
+    --gold: 0.72 0.18 75;
+    --gold-light: 0.85 0.14 80;
+    --gold-dark: 0.55 0.16 70;
+    --maroon: 0.28 0.11 18;
+    --maroon-light: 0.38 0.1 20;
+    --cream: 0.97 0.015 75;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-accent text-accent-foreground hover:opacity-90 transition-opacity font-semibold px-6 py-3 rounded;
+  }
+  .btn-maroon {
+    @apply bg-primary text-primary-foreground hover:opacity-90 transition-opacity font-semibold px-6 py-3 rounded;
+  }
+  .card-gold-border {
+    @apply border border-accent/30 shadow-md hover:shadow-lg hover:border-accent/60 transition-all duration-300;
+  }
+  .ornamental-divider {
+    @apply flex items-center gap-4 my-8;
+  }
+  .ornamental-divider::before,
+  .ornamental-divider::after {
+    content: "";
+    @apply flex-1 h-px bg-accent/30;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-display font-semibold text-primary text-center mb-2;
+  }
+  .section-subtitle {
+    @apply text-muted-foreground text-center text-base mb-10;
+  }
+  .price-tag {
+    @apply text-accent font-semibold text-lg;
+  }
+}
+
+/* Decorative mandala/floral pattern via CSS */
+.mandala-bg {
+  background-image: radial-gradient(
+      circle at 50% 50%,
+      oklch(var(--accent) / 0.04) 0%,
+      transparent 60%
+    ),
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      oklch(var(--accent) / 0.02) 0deg 10deg,
+      transparent 10deg 20deg
+    );
+}
+
+.hero-pattern {
+  background-image: radial-gradient(
+      ellipse at 30% 50%,
+      oklch(var(--maroon) / 0.8) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 70% 50%,
+      oklch(0.18 0.07 20 / 0.9) 0%,
+      transparent 60%
+    );
+}
