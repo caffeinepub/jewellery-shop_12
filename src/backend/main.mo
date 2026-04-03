@@ -15,17 +15,21 @@ actor {
   let accessControlState = AccessControl.initState();
   include MixinAuthorization(accessControlState);
 
-  // Hardcoded admin principal
-  let HARDCODED_ADMIN : Principal = Principal.fromText("cuuod-eu4an-zp7h3-heamt-lwvnw-oh26v-scqea-gqie2-yw53n-kskxi-pae");
+  // Keep old stable variable to avoid M0169 compatibility error
+  stable var HARDCODED_ADMIN : Principal = Principal.fromText("cuuod-eu4an-zp7h3-heamt-lwvnw-oh26v-scqea-gqie2-yw53n-kskxi-pae");
 
-  // Ensure hardcoded admin always has admin role
-  func ensureHardcodedAdmin() {
+  // New admin principal
+  let HARDCODED_ADMIN_2 : Principal = Principal.fromText("hdio2-5qqsx-hzgy5-ysonu-meiyk-6kmof-mpj6t-s4h2v-5vatp-sbkpc-2qe");
+
+  // Ensure hardcoded admins always have admin role
+  func ensureHardcodedAdmins() {
     accessControlState.userRoles.add(HARDCODED_ADMIN, #admin);
+    accessControlState.userRoles.add(HARDCODED_ADMIN_2, #admin);
     accessControlState.adminAssigned := true;
   };
 
   // Run on startup
-  ensureHardcodedAdmin();
+  ensureHardcodedAdmins();
 
   // User Profile Management
   public type UserProfile = {
@@ -57,7 +61,7 @@ actor {
     userProfiles.add(caller, profile);
   };
 
-  // Product Management
+  // Product Management - keep Category exactly as before to preserve stable memory
   type Category = {
     #rings;
     #necklaces;

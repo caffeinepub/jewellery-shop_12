@@ -58,6 +58,7 @@ import {
 } from "@/hooks/useQueries";
 import { StorageClient } from "@/utils/StorageClient";
 import {
+  Copy,
   Crown,
   ImageIcon,
   Loader2,
@@ -286,6 +287,14 @@ export default function AdminPage() {
       email: "info@shreelakshmijewellers.com",
     };
 
+  // Get principal ID text for display
+  const principalText = identity?.getPrincipal().toText() ?? "";
+
+  const copyPrincipal = () => {
+    navigator.clipboard.writeText(principalText);
+    toast.success("Principal ID copied!");
+  };
+
   // Not logged in
   if (!identity) {
     return (
@@ -347,14 +356,34 @@ export default function AdminPage() {
         className="min-h-screen bg-background flex items-center justify-center"
         data-ocid="admin.error_state"
       >
-        <div className="text-center p-10">
+        <div className="text-center p-10 max-w-md">
           <ShieldX className="w-12 h-12 text-destructive mx-auto mb-4" />
           <h2 className="font-display text-2xl font-bold text-foreground mb-2">
             Access Denied
           </h2>
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground mb-6">
             You do not have admin privileges.
           </p>
+
+          {/* Show current principal ID so user can share it */}
+          <div className="bg-secondary rounded-lg p-4 text-left">
+            <p className="text-xs text-muted-foreground mb-2 font-medium">
+              Aapki current Principal ID (yeh copy karke developer ko bhejein):
+            </p>
+            <div className="flex items-center gap-2">
+              <code className="text-xs bg-background rounded px-2 py-1.5 flex-1 break-all border border-border">
+                {principalText}
+              </code>
+              <Button
+                size="sm"
+                variant="outline"
+                className="shrink-0"
+                onClick={copyPrincipal}
+              >
+                <Copy className="w-3 h-3" />
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     );
